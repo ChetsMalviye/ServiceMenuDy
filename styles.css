@@ -1,0 +1,63 @@
+
+/* Visual theme inspired by your logo: neon cyan / magenta on dark gradient */
+:root{
+  --bg1:#0f1720; /* deep navy */
+  --bg2:#0b1020; /* darker */
+  --accent1:#2fe0ff; /* cyan */
+  --accent2:#ff6ad5; /* magenta */
+  --muted:#9aa7b2;
+  --card:#0e1a26;
+  --logo-size:120px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:#fff}
+.sheet{max-width:900px;width:calc(100% - 40px);margin:28px auto;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+.header{display:flex;gap:18px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:14px}
+.logo-wrap{flex:0 0 var(--logo-size);min-width:64px;display:flex;align-items:center;justify-content:center;position:relative}
+.logo{max-width:var(--logo-size);width:100%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 20px rgba(47,224,255,0.08))}
+.logo-fallback{display:none;width:100px;height:100px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:#081017;font-weight:800;font-size:28px}
+.company-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.company-info h1{font-family:'Montserrat',sans-serif;margin:0;font-size:clamp(18px,2.2vw,26px);letter-spacing:0.4px;color:var(--accent1);text-shadow:0 6px 24px rgba(47,224,255,0.06)}
+.tag{margin:6px 0;color:var(--accent2);font-weight:600}
+.contact{margin:0;color:var(--muted);font-size:13px;overflow-wrap:break-word}
+.contact a{color:var(--accent1);text-decoration:none}
+.contact-links{margin-top:8px;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;font-weight:600;text-decoration:none;color:#081017}
+.btn-wa{background:linear-gradient(90deg,var(--accent1),#2dd8a8)}
+.btn-ig{background:linear-gradient(90deg,var(--accent2),#ffb3e6)}
+.btn:hover{opacity:0.95}
+.content{padding:20px 0}
+.intro h2{margin:0;font-size:20px;color:#fff}
+.lead{color:var(--muted);margin:8px 0 18px;font-size:14px}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.service{background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.002));padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.service h3{margin:0;font-size:16px;color:#fff;font-weight:700}
+.desc{margin:6px 0 10px;color:var(--muted);font-size:13px}
+.price{margin:0;font-weight:700;color:var(--accent1);font-variant-numeric:tabular-nums}
+.notes{margin-top:20px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+.notes h4{margin:0 0 8px 0}
+.notes ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
+.footer{display:flex;justify-content:space-between;padding-top:14px;margin-top:24px;border-top:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+
+.footer .footer-link{margin-left:8px;padding:6px 10px;border-radius:8px;font-weight:700;text-decoration:none;color:#081017;background:linear-gradient(90deg,var(--accent2),var(--accent1));}
+.footer .right{display:flex;align-items:center;gap:8px}
+
+/* Print styles for A4 */
+@media print{
+  html,body{background:transparent}
+  .sheet{box-shadow:none;border-radius:0;margin:0;padding:14mm;border:0}
+}
+
+/* Responsive */
+@media(max-width:720px){
+  .services{grid-template-columns:1fr}
+  .logo{max-width:88px}
+  .company-info h1{font-size:20px}
+  .header{flex-direction:column;align-items:center;text-align:center}
+  .logo-wrap{order:0}
+  .company-info{align-items:center}
+  .contact-links{justify-content:center}
+}
+
+/* Print: let the browser choose page size depending on device/print dialog */
+@page{size:auto}
